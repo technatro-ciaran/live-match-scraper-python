@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚽ Football Stream Player</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header fade-in">
+        <h1>🏈 Football Stream Player</h1>
+        <p>Watch live football matches with crystal clear quality</p>
+      </header>
+
+      <!-- Control Panel -->
+      <div class="control-panel scale-in">
+        <div class="select-container">
+          <label for="matchSelect" class="select-label">Select Match</label>
+          <div class="select-wrapper">
+            <select id="matchSelect" class="match-select" disabled>
+              <option value="">Loading matches...</option>
+            </select>
+            <svg
+              class="select-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="refreshBtn" class="btn btn-secondary" disabled>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            Refresh Matches
+          </button>
+          <button id="playBtn" class="btn btn-primary" disabled>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            Play Stream
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Player Container -->
+      <div class="video-container scale-in">
+        <div id="videoPlayerContent">
+          <!-- Default Empty State -->
+          <div id="emptyState" class="status-message status-empty">
+            <svg width="48" height="48" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M2 6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
+              />
+            </svg>
+            <div>
+              <div style="font-size: 1.25rem; margin-bottom: 0.5rem">
+                No Stream Selected
+              </div>
+              <div>
+                Choose a match from the dropdown above to start watching
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Loading State -->
+          <div
+            id="loadingState"
+            class="status-message status-loading"
+            style="display: none"
+          >
+            <div class="loading-spinner-container">
+              <div class="spinner"></div>
+              <div class="loading-pulse"></div>
+            </div>
+            <div class="loading-content">
+              <div id="loadingTitle" class="loading-title">
+                Fetching matches...
+              </div>
+              <div id="loadingProgress" class="loading-progress">
+                <div class="progress-bar">
+                  <div
+                    id="progressFill"
+                    class="progress-fill"
+                    style="width: 0%"
+                  ></div>
+                </div>
+                <div id="progressText" class="progress-text">Preparing...</div>
+              </div>
+              <div id="currentMatch" class="current-match">
+                Connecting to server...
+              </div>
+            </div>
+          </div>
+
+          <!-- Stream Ready State -->
+          <div
+            id="readyState"
+            class="status-message status-success"
+            style="display: none"
+          >
+            <svg width="48" height="48" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <div>
+              <div style="font-size: 1.25rem; margin-bottom: 0.5rem">
+                Ready to Play
+              </div>
+              <div id="readyMatchName">
+                Click "Play Stream" to start watching
+              </div>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div
+            id="errorState"
+            class="status-message status-error"
+            style="display: none"
+          >
+            <svg width="48" height="48" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <div>
+              <div style="font-size: 1.25rem; margin-bottom: 0.5rem">
+                Stream Error
+              </div>
+              <div id="errorMessage">
+                Failed to load matches. Please try again.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Controls (hidden by default) -->
+        <div class="video-controls" id="videoControls" style="display: none">
+          <button
+            class="control-btn"
+            id="fullscreenBtn"
+            title="Toggle Fullscreen"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 11-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+          <button
+            class="control-btn"
+            id="refreshStreamBtn"
+            title="Refresh Stream"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Debug Console (for development) -->
+      <div id="debugConsole" class="debug-console" style="display: none">
+        <div class="debug-header">Debug Console</div>
+        <div id="debugContent" class="debug-content"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
