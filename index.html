@@ -3,200 +3,385 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>⚽ Football Stream Player</title>
+    <meta
+      name="description"
+      content="Live Football Streaming - Watch live matches with modern interface"
+    />
+    <title>Football Live Streams</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div class="container">
-      <!-- Header -->
-      <header class="header fade-in">
-        <h1>🏈 Football Stream Player</h1>
-        <p>Watch live football matches with crystal clear quality</p>
-      </header>
-
-      <!-- Control Panel -->
-      <div class="control-panel scale-in">
-        <div class="select-container">
-          <label for="matchSelect" class="select-label">Select Match</label>
-          <div class="select-wrapper">
-            <select id="matchSelect" class="match-select" disabled>
-              <option value="">Loading matches...</option>
-            </select>
+    <!-- Navigation Header -->
+    <header class="app-header">
+      <div class="header-container">
+        <div class="logo-section">
+          <div class="logo-icon">
             <svg
-              class="select-icon"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <h1 class="app-title">Football Streams</h1>
+        </div>
+
+        <nav class="navigation">
+          <button class="nav-btn active" data-view="live">
+            <span class="nav-icon">🔴</span>
+            Live Matches
+          </button>
+          <button class="nav-btn" data-view="today">
+            <span class="nav-icon">📅</span>
+            Today's Games
+          </button>
+          <button class="nav-btn" data-view="favorites">
+            <span class="nav-icon">⭐</span>
+            Favorites
+          </button>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            class="control-btn refresh-all"
+            id="refreshAllBtn"
+            title="Refresh All Matches"
+          >
+            <svg
               width="20"
               height="20"
-              viewBox="0 0 20 20"
-              fill="currentColor"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                fill-rule="evenodd"
-                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                clip-rule="evenodd"
+                d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
               />
-            </svg>
-          </div>
-        </div>
-
-        <div class="action-buttons">
-          <button id="refreshBtn" class="btn btn-secondary" disabled>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
               <path
-                fill-rule="evenodd"
-                d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
-                clip-rule="evenodd"
+                d="M21 3v5h-5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M3 21v-5h5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
               />
             </svg>
-            Refresh Matches
           </button>
-          <button id="playBtn" class="btn btn-primary" disabled>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+          <button
+            class="control-btn theme-toggle"
+            id="themeToggle"
+            title="Toggle Dark Mode"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path
-                fill-rule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
-                clip-rule="evenodd"
+                d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
               />
             </svg>
-            Play Stream
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- Video Player Container -->
-      <div class="video-container scale-in">
-        <div id="videoPlayerContent">
-          <!-- Default Empty State -->
-          <div id="emptyState" class="status-message status-empty">
-            <svg width="48" height="48" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                d="M2 6a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"
-              />
-            </svg>
-            <div>
-              <div style="font-size: 1.25rem; margin-bottom: 0.5rem">
-                No Stream Selected
-              </div>
-              <div>
-                Choose a match from the dropdown above to start watching
-              </div>
-            </div>
+    <!-- Main Application Layout -->
+    <main class="app-main">
+      <!-- Fixtures Sidebar -->
+      <aside class="fixtures-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <h2 id="sidebarTitle">Live Matches</h2>
+            <span class="match-count" id="matchCount">Loading...</span>
           </div>
+          <div class="sidebar-filters">
+            <select id="leagueFilter" class="filter-select">
+              <option value="">All Leagues</option>
+              <option value="epl">Premier League</option>
+              <option value="la-liga">La Liga</option>
+              <option value="bundesliga">Bundesliga</option>
+              <option value="serie-a">Serie A</option>
+              <option value="ligue-1">Ligue 1</option>
+            </select>
+          </div>
+        </div>
 
-          <!-- Dynamic Loading State -->
-          <div
-            id="loadingState"
-            class="status-message status-loading"
-            style="display: none"
-          >
-            <div class="loading-spinner-container">
+        <div class="fixtures-container" id="fixturesContainer">
+          <!-- Loading State -->
+          <div class="loading-state" id="loadingState">
+            <div class="loading-spinner">
               <div class="spinner"></div>
-              <div class="loading-pulse"></div>
             </div>
-            <div class="loading-content">
-              <div id="loadingTitle" class="loading-title">
-                Fetching matches...
-              </div>
-              <div id="loadingProgress" class="loading-progress">
-                <div class="progress-bar">
-                  <div
-                    id="progressFill"
-                    class="progress-fill"
-                    style="width: 0%"
-                  ></div>
-                </div>
-                <div id="progressText" class="progress-text">Preparing...</div>
-              </div>
-              <div id="currentMatch" class="current-match">
-                Connecting to server...
-              </div>
+            <p class="loading-text">Loading matches...</p>
+          </div>
+
+          <!-- Fixtures will be populated here -->
+          <div class="fixtures-list" id="fixturesList" style="display: none">
+            <!-- Match cards will be dynamically inserted here -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState" style="display: none">
+            <div class="empty-icon">⚽</div>
+            <h3 class="empty-title">No matches found</h3>
+            <p class="empty-description">
+              Try adjusting your filters or check back later for new matches.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Video Player Section -->
+      <section class="video-section">
+        <!-- Video Header -->
+        <div class="video-header">
+          <div class="match-info">
+            <h2 class="match-title" id="videoTitle">
+              Select a match to start watching
+            </h2>
+            <div class="match-details" id="matchDetails" style="display: none">
+              <span class="match-time" id="matchTime"></span>
+              <span class="match-status" id="matchStatus"></span>
+              <span class="match-league" id="matchLeague"></span>
             </div>
           </div>
 
-          <!-- Stream Ready State -->
-          <div
-            id="readyState"
-            class="status-message status-success"
-            style="display: none"
-          >
-            <svg width="48" height="48" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fill-rule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            <div>
-              <div style="font-size: 1.25rem; margin-bottom: 0.5rem">
-                Ready to Play
-              </div>
-              <div id="readyMatchName">
-                Click "Play Stream" to start watching
-              </div>
+          <div class="video-controls">
+            <div
+              class="quality-selector"
+              id="qualitySelector"
+              style="display: none"
+            >
+              <label for="qualitySelect">Quality:</label>
+              <select id="qualitySelect" class="quality-select">
+                <option value="auto">Auto</option>
+                <option value="1080p">1080p HD</option>
+                <option value="720p">720p</option>
+                <option value="480p">480p</option>
+              </select>
             </div>
-          </div>
-
-          <!-- Error State -->
-          <div
-            id="errorState"
-            class="status-message status-error"
-            style="display: none"
-          >
-            <svg width="48" height="48" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fill-rule="evenodd"
-                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            <div>
-              <div style="font-size: 1.25rem; margin-bottom: 0.5rem">
-                Stream Error
-              </div>
-              <div id="errorMessage">
-                Failed to load matches. Please try again.
-              </div>
-            </div>
+            <button
+              class="control-btn"
+              id="refreshStreamBtn"
+              title="Refresh Stream"
+              style="display: none"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M21 3v5h-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 21v-5h5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="control-btn"
+              id="favoriteBtn"
+              title="Add to Favorites"
+              style="display: none"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polygon
+                  points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="control-btn"
+              id="fullscreenBtn"
+              title="Toggle Fullscreen"
+              style="display: none"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <!-- Video Controls (hidden by default) -->
-        <div class="video-controls" id="videoControls" style="display: none">
-          <button
-            class="control-btn"
-            id="fullscreenBtn"
-            title="Toggle Fullscreen"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fill-rule="evenodd"
-                d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 11-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </button>
-          <button
-            class="control-btn"
-            id="refreshStreamBtn"
-            title="Refresh Stream"
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fill-rule="evenodd"
-                d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
+        <!-- Video Player Container -->
+        <div class="video-container" id="videoContainer">
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="placeholder-content">
+              <div class="placeholder-icon">
+                <svg
+                  width="64"
+                  height="64"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <polygon points="5,3 19,12 5,21" fill="currentColor" />
+                </svg>
+              </div>
+              <h3 class="placeholder-title">Ready to Watch</h3>
+              <p class="placeholder-description">
+                Select a match from the sidebar to start streaming
+              </p>
+            </div>
+          </div>
 
-      <!-- Debug Console (for development) -->
-      <div id="debugConsole" class="debug-console" style="display: none">
-        <div class="debug-header">Debug Console</div>
-        <div id="debugContent" class="debug-content"></div>
-      </div>
+          <!-- Video Player will be inserted here -->
+          <div class="video-player" id="videoPlayer" style="display: none">
+            <!-- iframe for stream will be inserted here -->
+          </div>
+
+          <!-- Stream Error State -->
+          <div class="stream-error" id="streamError" style="display: none">
+            <div class="error-content">
+              <div class="error-icon">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="15"
+                    y1="9"
+                    x2="9"
+                    y2="15"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="9"
+                    y1="9"
+                    x2="15"
+                    y2="15"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+              <h3 class="error-title">Stream Unavailable</h3>
+              <p class="error-description">
+                This stream is currently unavailable. Try refreshing or select
+                another match.
+              </p>
+              <button class="retry-btn" id="retryStreamBtn">Try Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status Toast Notifications -->
+    <div class="toast-container" id="toastContainer">
+      <!-- Toast notifications will be inserted here -->
     </div>
 
+    <!-- Loading Overlay for page transitions -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+      </div>
+      <p class="loading-text">Loading...</p>
+    </div>
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
   </body>
 </html>

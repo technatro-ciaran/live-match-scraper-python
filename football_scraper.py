@@ -271,9 +271,19 @@ class FootballStreamScraper:
             
             logger.info(f"Successfully fetched {len(new_matches)} new matches")
             
-            # Second pass: Fetch embed links in background (limit to first 20 for performance)
-            self._fetch_embed_links_async(new_matches[:20])
-            
+            # Fetch embed links for first 25 matches immediately (for instant availability)
+            logger.info("Fetching embed links for first 25 matches...")
+            for i, match in enumerate(new_matches[:25]):
+                if match.stream_links:
+                    embed_link = self._fetch_embed_link(match.url)
+                    if embed_link:
+                        match.stream_links[0].embed_link = embed_link
+                        logger.info(f"Got embed for {match.title}")
+
+            # Fetch remaining embed links in background
+            if len(new_matches) > 25:
+                self._fetch_embed_links_async(new_matches[25:40])
+
             return self.matches_cache
             
         except Exception as e:

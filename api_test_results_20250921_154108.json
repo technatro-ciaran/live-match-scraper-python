@@ -1,0 +1,149 @@
+{
+  "thesportsdb": {
+    "leagues": {
+      "total_football_leagues": 34,
+      "sample_leagues": [
+        {
+          "idLeague": "4328",
+          "strLeague": "English Premier League",
+          "strSport": "Soccer",
+          "strLeagueAlternate": "Premier League, EPL"
+        },
+        {
+          "idLeague": "4329",
+          "strLeague": "English League Championship",
+          "strSport": "Soccer",
+          "strLeagueAlternate": "Championship"
+        },
+        {
+          "idLeague": "4330",
+          "strLeague": "Scottish Premier League",
+          "strSport": "Soccer",
+          "strLeagueAlternate": "Scottish Premiership, SPFL"
+        },
+        {
+          "idLeague": "4331",
+          "strLeague": "German Bundesliga",
+          "strSport": "Soccer",
+          "strLeagueAlternate": "Bundesliga, Fu\u00dfball-Bundesliga"
+        },
+        {
+          "idLeague": "4332",
+          "strLeague": "Italian Serie A",
+          "strSport": "Soccer",
+          "strLeagueAlternate": "Serie A"
+        }
+      ],
+      "status": "success"
+    },
+    "teams": {
+      "total_teams": 20,
+      "sample_team": {
+        "name": "Arsenal",
+        "badge": null,
+        "stadium": "Emirates Stadium",
+        "location": null,
+        "founded": "1892",
+        "description": "Arsenal Football Club is a professional football club based in Islington, London, England, that play..."
+      },
+      "available_fields": [
+        "idTeam",
+        "idESPN",
+        "idAPIfootball",
+        "intLoved",
+        "strTeam",
+        "strTeamAlternate",
+        "strTeamShort",
+        "intFormedYear",
+        "strSport",
+        "strLeague",
+        "idLeague",
+        "strLeague2",
+        "idLeague2",
+        "strLeague3",
+        "idLeague3",
+        "strLeague4",
+        "idLeague4",
+        "strLeague5",
+        "idLeague5",
+        "strLeague6",
+        "idLeague6",
+        "strLeague7",
+        "idLeague7",
+        "strDivision",
+        "idVenue",
+        "strStadium",
+        "strKeywords",
+        "strRSS",
+        "strLocation",
+        "intStadiumCapacity",
+        "strWebsite",
+        "strFacebook",
+        "strTwitter",
+        "strInstagram",
+        "strDescriptionEN",
+        "strDescriptionDE",
+        "strDescriptionFR",
+        "strDescriptionCN",
+        "strDescriptionIT",
+        "strDescriptionJP",
+        "strDescriptionRU",
+        "strDescriptionES",
+        "strDescriptionPT",
+        "strDescriptionSE",
+        "strDescriptionNL",
+        "strDescriptionHU",
+        "strDescriptionNO",
+        "strDescriptionIL",
+        "strDescriptionPL",
+        "strColour1",
+        "strColour2",
+        "strColour3",
+        "strGender",
+        "strCountry",
+        "strBadge",
+        "strLogo",
+        "strFanart1",
+        "strFanart2",
+        "strFanart3",
+        "strFanart4",
+        "strBanner",
+        "strEquipment",
+        "strYoutube",
+        "strLocked"
+      ],
+      "status": "success"
+    },
+    "fixtures": {
+      "status": "limited_data"
+    },
+    "live_scores": {
+      "status": "failed"
+    }
+  },
+  "apifootball": {},
+  "comparison": {
+    "data_coverage": {
+      "thesportsdb": {
+        "teams": "\u2b50\u2b50\u2b50\u2b50\u2b50 Excellent (badges, stadium, history)",
+        "fixtures": "\u2b50\u2b50\u2b50 Limited (historical better than live)",
+        "live_scores": "\u2b50\u2b50 Basic",
+        "lineups": "\u274c Not available",
+        "cost": "\u2705 FREE (unlimited)"
+      },
+      "apifootball": {
+        "teams": "\u2b50\u2b50\u2b50\u2b50 Very Good",
+        "fixtures": "\u2b50\u2b50\u2b50\u2b50\u2b50 Excellent (comprehensive)",
+        "live_scores": "\u2b50\u2b50\u2b50\u2b50\u2b50 Real-time",
+        "lineups": "\u2b50\u2b50\u2b50\u2b50\u2b50 Complete formations",
+        "cost": "\u26a0\ufe0f LIMITED (100 req/day)"
+      }
+    },
+    "recommended_strategy": {
+      "primary_use": "API-Football for live match data, fixtures, lineups",
+      "secondary_use": "TheSportsDB for team information, badges, stadium details",
+      "caching_strategy": "Cache API-Football data aggressively, refresh TheSportsDB daily",
+      "cost_optimization": "Use TheSportsDB for team lookups to save API-Football requests"
+    }
+  }
+}
